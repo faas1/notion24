@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Notion-inspired neutral palette */
+    --background: 0 0% 100%;
+    --foreground: 25 11% 22%;
+    
+    --notion-text: 25 11% 22%;
+    --notion-text-subtle: 30 6% 60%;
+    --notion-bg: 0 0% 100%;
+    --notion-bg-hover: 30 14% 97%;
+    --notion-bg-secondary: 40 20% 97%;
+    --notion-border: 30 10% 91%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 25 11% 22%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 11% 22%;
+    
+    --primary: 25 11% 22%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 40 20% 97%;
+    --secondary-foreground: 25 11% 22%;
+    
+    --muted: 30 14% 97%;
+    --muted-foreground: 30 6% 60%;
+    
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 30 10% 91%;
+    --input: 30 10% 91%;
+    --ring: 217 91% 60%;
+    
+    --radius: 0.25rem;
+    
+    --sidebar-background: 40 20% 97%;
+    --sidebar-foreground: 25 11% 22%;
+    --sidebar-primary: 25 11% 22%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 14% 94%;
+    --sidebar-accent-foreground: 25 11% 22%;
+    --sidebar-border: 30 10% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Notion-specific utilities */
+  .notion-text {
+    @apply text-notion-text;
+  }
+  
+  .notion-text-subtle {
+    @apply text-notion-text-subtle;
+  }
+  
+  .notion-hover {
+    @apply hover:bg-notion-bg-hover transition-colors duration-150;
+  }
+  
+  /* Editor styles */
+  [contenteditable] {
+    outline: none;
+  }
+  
+  [contenteditable]:empty:before {
+    content: attr(data-placeholder);
+    @apply text-muted-foreground;
+  }
+  
+  /* Rich text formatting styles */
+  [contenteditable] strong,
+  [contenteditable] b {
+    @apply font-bold;
+  }
+  
+  [contenteditable] em,
+  [contenteditable] i {
+    @apply italic;
+  }
+  
+  [contenteditable] u {
+    @apply underline;
+  }
+  
+  [contenteditable] s,
+  [contenteditable] strike {
+    @apply line-through;
+  }
+  
+  [contenteditable] code,
+  [contenteditable] .inline-code {
+    @apply px-1.5 py-0.5 rounded bg-muted text-sm font-mono text-red-600 dark:text-red-400;
+  }
+  
+  [contenteditable] a {
+    @apply text-primary underline hover:opacity-80 transition-opacity;
+  }
+}
